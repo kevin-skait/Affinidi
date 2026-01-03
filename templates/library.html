@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Music Library</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class=flashes>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <audio id="player" controls></audio>
+    <ul id="playlist">
+        {% for song in songs %}
+            <li data-src="{{ url_for('uploaded_file', filename=song.filepath.split('/')[-1]) }}">{{ song.title }} - {{ song.artist }}</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('upload') }}">Upload a new song</a></p>
+
+    <script>
+        const player = document.getElementById('player');
+        const playlist = document.getElementById('playlist');
+        const items = playlist.getElementsByTagName('li');
+
+        for (let i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function() {
+                player.src = this.getAttribute('data-src');
+                player.play();
+            });
+        }
+    </script>
+</body>
+</html>

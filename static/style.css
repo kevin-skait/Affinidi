@@ -1,0 +1,59 @@
+body {
+    font-family: sans-serif;
+    margin: 2em;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1 {
+    color: #0056b3;
+}
+
+a {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+form {
+    margin-bottom: 2em;
+}
+
+input[type="file"] {
+    margin-right: 1em;
+}
+
+button {
+    padding: 0.5em 1em;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #004494;
+}
+
+#playlist {
+    list-style: none;
+    padding: 0;
+}
+
+#playlist li {
+    padding: 0.5em;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+}
+
+#playlist li:hover {
+    background-color: #eee;
+}
+
+audio {
+    width: 100%;
+    margin-bottom: 1em;
+}
